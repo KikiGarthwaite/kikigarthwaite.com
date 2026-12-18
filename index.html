@@ -281,24 +281,6 @@ mark.hl.inked{background-size:100% 72%}
 .by{display:block;width:260px;margin:4px auto 24px}
 footer{max-width:728px;margin:0 auto;padding:0 20px 48px;font:13px/1 'DM Mono',ui-monospace,monospace;color:#625c51;display:flex;justify-content:space-between}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-/* wide screens: one shared column. Gallery and shelf run edge to edge; text starts on the same left edge */
-@media(min-width:1380px){
-  main{max-width:1280px}
-  main>*:not(.wall):not(.posts){max-width:760px;margin-left:0;margin-right:auto}
-  main>.snd{display:flex;width:max-content}
-  main>.signoff{max-width:none;margin-left:auto}
-  .wall{aspect-ratio:auto;display:grid;grid-template-columns:repeat(5,216px);justify-content:space-between;row-gap:46px;align-items:start;margin:40px 0 100px}
-  .piece{position:relative;left:auto;top:auto;width:216px;height:auto;margin-top:var(--dy,0)}
-  .piece:nth-child(n+6){left:calc((100% + (1240px - 5 * 216px) / 4) / 2)}
-  .piece .label{position:static;margin-top:10px}
-  .piece .frame{height:auto;aspect-ratio:var(--ar)}
-  .piece:nth-child(1){--dy:0}.piece:nth-child(2){--dy:46px}.piece:nth-child(3){--dy:14px}.piece:nth-child(4){--dy:52px}.piece:nth-child(5){--dy:6px}
-  .piece:nth-child(6){--dy:30px}.piece:nth-child(7){--dy:0}.piece:nth-child(8){--dy:40px}.piece:nth-child(9){--dy:10px}
-  .posts{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0}
-  .posts .ledge{margin-bottom:58px}
-  .posts .ledge::after{background-size:200% 100%}
-  .posts .ledge:nth-child(2)::after{background-position:100% 0}
-}
 </style>
 </head>
 <body>
