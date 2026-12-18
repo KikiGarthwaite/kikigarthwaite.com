@@ -173,7 +173,7 @@ main > .kick:first-of-type{margin-top:8px}
 .ledge::after,.slot .lip{content:"";display:block;height:16px;background:linear-gradient(90deg,#6e3f24,#4a2614 18%,#6a3a20 42%,#4a2614 66%,#6a3a20 84%,#3f2012);box-shadow:inset 0 0 0 1px rgba(255,220,180,.12),0 2px 3px rgba(40,20,10,.35),0 16px 26px -12px rgba(40,20,10,.55)}
 .ledge::after{position:absolute;left:0;right:0;bottom:-16px}
 .slot{position:relative;perspective:1400px}
-.flip{position:relative;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.2,1);cursor:pointer;outline:none}
+.slot{--ft:.6s}.flip{position:relative;transform-style:preserve-3d;transition:transform var(--ft) cubic-bezier(.45,0,.55,1);cursor:pointer;outline:none}
 .flip{transform:rotate(var(--r))}
 .flip:hover{transform:translateY(-6px)}
 .slot.flipped .flip{transform:rotateY(180deg)}
@@ -282,11 +282,13 @@ mark.hl.inked{background-size:100% 72%}
 footer{max-width:728px;margin:0 auto;padding:0 20px 48px;font:13px/1 'DM Mono',ui-monospace,monospace;color:#625c51;display:flex;justify-content:space-between}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* swap faces halfway through the flip (some phone browsers ignore backface-visibility on the photo) */
-.flip .post{transition:visibility 0s .38s}.slot.flipped .flip .post{visibility:hidden}
-.note{visibility:hidden;transition:visibility 0s .38s}.slot.flipped .note{visibility:visible}
+.flip .post{transition:visibility 0s calc(var(--ft) / 2)}.slot.flipped .flip .post{visibility:hidden}
+.note{visibility:hidden;transition:visibility 0s calc(var(--ft) / 2)}
+@media(hover:none){.slot{--ft:.5s}}.slot.flipped .note{visibility:visible}
 .piece .label .yt{color:var(--pen);font-weight:500}
 @media(hover:hover){.piece .label .yt{display:none}}
-@media(hover:none){body:not(.stamping) .placard .chop .tip{opacity:1}.chop .tip svg{width:24px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:-6px}}
+@media(hover:none){body:not(.stamping) .placard .chop .tip{opacity:1}.placard .chop .tip svg{display:inline-block!important;position:static!important;width:26px!important;height:18px!important;margin:0 0 0 3px!important;transform:none!important;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}}
+@media(hover:none){.wall::before,.piece .light,.piece .frame::after{display:none!important}.wall .piece{filter:none!important}}
 </style>
 </head>
 <body>
@@ -511,7 +513,7 @@ footer{max-width:728px;margin:0 auto;padding:0 20px 48px;font:13px/1 'DM Mono',u
   // the stamp: hover turns it into a rubber stamp, click picks it up, then click anywhere to stamp the page
   { const chop = document.querySelector(".placard .chop"), logo = chop.querySelector("svg").outerHTML;
     const hdl = '<svg class="hdl" viewBox="0 0 60 64" aria-hidden="true"><defs><linearGradient id="wd" x1="0" x2="1"><stop offset="0" stop-color="#4a2a15"/><stop offset=".35" stop-color="#8a5631"/><stop offset=".6" stop-color="#6b3f22"/><stop offset="1" stop-color="#3e2210"/></linearGradient></defs><ellipse cx="30" cy="11" rx="13" ry="10" fill="url(#wd)"/><ellipse cx="26" cy="7" rx="5" ry="2.6" fill="#b07a4c" opacity=".55"/><path d="M24 19h12l2 22H22z" fill="url(#wd)"/><rect x="4" y="40" width="52" height="16" rx="3" fill="url(#wd)"/><rect x="4" y="40" width="52" height="3" rx="1.5" fill="#a46c41" opacity=".6"/><rect x="2" y="55" width="56" height="7" rx="1.5" fill="#22201d"/></svg>';
-    chop.insertAdjacentHTML("afterbegin", hdl + '<span class="tip">' + (touch ? 'tap to pick me up! <svg viewBox="0 0 24 19" aria-hidden="true"><path d="M2 3c6 0 13 3 18 12M20 15l-5-1M20 15l1-5"/></svg>' : "pick me up!") + '</span>');
+    chop.insertAdjacentHTML("afterbegin", hdl + '<span class="tip">' + (touch ? 'tap to pick me up! <svg viewBox="0 0 26 18" aria-hidden="true"><path d="M2 6c7-3 14-1 21 5M23 11l-6 0M23 11l-2-6"/></svg>' : "pick me up!") + '</span>');
     chop.setAttribute("aria-label", "Pick up the stamp");
     const tool = document.createElement("div"); tool.className = "tool"; tool.setAttribute("aria-hidden", "true");
     tool.innerHTML = '<div class="in">' + hdl.replace(' aria-hidden="true"', '') + '<div class="face">' + logo + '</div></div>';
