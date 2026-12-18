@@ -140,6 +140,16 @@ hr{border:0;height:1px;background:var(--rule);margin:32px 0}
 .post .mark{position:absolute;top:6%;right:clamp(22px,3.6vw,32px);width:clamp(84px,13vw,112px);color:var(--c);opacity:.8;mix-blend-mode:multiply;transform:rotate(-12deg);pointer-events:none}
 @media(max-width:620px){.posts{grid-template-columns:1fr;gap:34px}.post{padding:6%}}
 /* one ink, one paper, one wood: shared pieces */
+.notes{margin:30px 0 8px}.notes>.kw{margin-bottom:38px}.notes .cols{display:grid;grid-template-columns:1fr 1fr;gap:38px 28px;margin-bottom:38px;align-items:start}.notes .cols>div{display:flex;flex-direction:column;gap:38px}
+.kw{position:relative;margin:0;background:#fbf8f1;padding:30px 28px 24px;box-shadow:0 1px 2px rgba(60,40,20,.2),0 10px 18px -8px rgba(60,40,20,.28);transform:rotate(var(--r));transition:transform .3s}
+.kw:hover{transform:rotate(0) translateY(-3px)}
+.kw::before{content:"";position:absolute;top:-11px;left:50%;width:92px;height:24px;transform:translateX(-50%) rotate(-2deg);background:rgba(232,224,203,.75);box-shadow:0 1px 2px rgba(60,40,20,.12)}
+.kw::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .42 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.kw blockquote{margin:0;font:400 16px/1.6 Fraunces,Georgia,serif;color:#2a2622}
+.kw blockquote p{margin:0 0 .8em}.kw blockquote p:last-child{margin:0}
+.kw figcaption{margin-top:18px;padding-top:12px;border-top:1px dashed #d6ccb8;font:12px/1.45 'DM Mono',ui-monospace,monospace;color:#6f685d}
+.kw figcaption b{display:block;font:600 23px/1 Caveat,cursive;color:var(--pen);margin-bottom:5px;transform:rotate(-1.5deg);transform-origin:left}
+@media(max-width:620px){.notes .cols{grid-template-columns:1fr}.notes .cols>div{display:contents}.kw{padding:26px 22px 20px}.kw blockquote{font-size:15.5px}}
 .kick{display:block;font:500 11.5px/1 'DM Mono',ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin:64px 0 -6px}
 .kick::before{content:"";display:inline-block;width:22px;height:2px;background:currentColor;vertical-align:middle;margin:-2px 10px 0 0}
 main > .kick:first-of-type{margin-top:8px}
@@ -274,6 +284,24 @@ footer{max-width:728px;margin:0 auto;padding:0 20px 48px;font:13px/1 'DM Mono',u
   <h3 id="branding">Same eye, different canvas</h3>
   <p>When I'm not making shows, I help <span class="pen o">small businesses</span> build brands that feel like them. A few favorites:</p>
   <div class="posts" id="brand"></div>
+
+  <span class="kick">Testimonials</span>
+  <h3 id="words">Kind words</h3>
+  <div class="notes">
+    <figure class="kw wide" style="--r:.4deg"><blockquote>&ldquo;Pen Name Consulting has been <mark class="hl">essential in helping me grow one of the world&rsquo;s biggest tech podcasts</mark>. They&rsquo;ve taken the weight off my shoulders&mdash;everything from the nitty-gritty editing and show notes to handling scheduling and sponsorships. What I appreciate most is their relentless focus on quality and making the process seamless for me, so I can focus on the content and the conversations. The team is not just incredibly good at what they do, but they&rsquo;re also genuinely fun to work with. If you want a team that&rsquo;s professional, meticulous, and truly committed to elevating your brand, Pen Name Consulting is the partner you need.&rdquo;</blockquote><figcaption><b>Lenny Rachitsky</b>Entrepreneur, investor and host of Lenny&rsquo;s Podcast</figcaption></figure>
+    <div class="cols">
+      <div>
+    <figure class="kw" style="order:2;--r:1degdeg"><blockquote>&ldquo;Kiki is one of those rare talents <mark class="hl">capable of completing within hours a project that would take mere mortals a matter of days</mark> (or more). She&rsquo;s astute and observant, which makes her an extremely fast learner. She&rsquo;s both very creative and exceptionally well-organized. Above all, she&rsquo;s an unfailingly positive and cheerful presence on the team. Highly recommended is an understatement.&rdquo;</blockquote><figcaption><b>Brian Sabin</b>Chief Content Officer, Pen Name Consulting</figcaption></figure>
+    <figure class="kw" style="order:3;--r:-.7degdeg"><blockquote>&ldquo;Kiki is <mark class="hl">a dream to work with</mark>. She is incredibly organized and always has her work done ahead of time. It&rsquo;s going to be a very long and difficult process to try to find another Kiki, if I can even come close. The firm astute enough to hire her will be perceptive enough to know what they have in her and how lucky they are.&rdquo;</blockquote><figcaption><b>Jill McWilliams</b>Event &amp; Guest Relations Coordinator, UMC</figcaption></figure>
+      </div>
+      <div>
+    <figure class="kw" style="order:1;--r:-1deg"><blockquote>&ldquo;Some people talk to get attention. Others perform so well that you can&rsquo;t help but notice them. If you want to stand out rather than blend in, the Pen Name team is <mark class="hl">in a class of their own</mark>.&rdquo;</blockquote><figcaption><b>Arnold Schwarzenegger</b>Host, Arnold&rsquo;s Pump Club</figcaption></figure>
+    <figure class="kw" style="order:4;--r:1.1degdeg"><blockquote>&ldquo;Kiki has all of the problem solving skills ANY team would want, and her emotional intelligence (EI) and emotional leadership (EL) is <mark class="hl">off the charts</mark>. I would suffice it to say, it&rsquo;s likely Kiki could do just about anything, and do it extremely well. She is a true leader and has the capabilities and skills that will enhance any environment.&rdquo;</blockquote><figcaption><b>Sue Dangel</b>Building Manager, UMC</figcaption></figure>
+    <figure class="kw" style="order:5;--r:.8degdeg"><blockquote>&ldquo;I was highly impressed with Kiki&rsquo;s <mark class="hl">writing skills, initiative, and eager attitude to learn</mark>. During her time as an intern Kiki became a valued member of the Human Design team, with her willingness to help us no matter what the task was.&rdquo;</blockquote><figcaption><b>Karen Hillson</b>Video Producer, Human Design</figcaption></figure>
+      </div>
+    </div>
+    <figure class="kw wide" style="--r:-.5deg"><blockquote><p>&ldquo;Immediately upon meeting Kiki, her strong social skills, intellect and motivation to improve were apparent. For three years, I had the opportunity to work professionally with Kiki as an academic mentor for struggling students and as a hired application developer.</p><p>At Untapped Learning, Kiki worked with our students in order to help them improve their academics and executive function skills. Additionally, she designed a research-based application in order to assist students with ADHD, dyslexia, and anxiety thrive in school. This application includes research based interventions, joint to-do lists, and messaging between students and their academic mentors. Our entire organization was amazed with Kiki&rsquo;s ability to lead a team of software engineers and design a product which was best for our students, mentors, and families.</p><p>Kiki has my and all of the employees at Untapped Learning&rsquo;s <mark class="hl">highest level of recommendation</mark>.&rdquo;</p></blockquote><figcaption><b>Brandon Slade</b>Founder &amp; CEO, Untapped Learning</figcaption></figure>
+  </div>
 
   <span class="kick">About</span>
   <h3 id="about">Who am I?</h3>
