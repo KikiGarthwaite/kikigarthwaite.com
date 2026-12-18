@@ -128,8 +128,9 @@ hr{border:0;height:1px;background:var(--rule);margin:32px 0}
 .post::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .32 0 0 0 .25 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 .post .pic{align-self:center;position:relative;z-index:2;cursor:zoom-in;outline:none}
 .post .pic img{display:block;width:100%;aspect-ratio:1.75;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.1),0 2px 4px rgba(0,0,0,.18);transform-origin:50% 50%;transition:transform .55s cubic-bezier(.2,1.3,.35,1),box-shadow .55s}
-.post .pic:hover img,.post .pic:focus-visible img,.post .pic.zoom img{transform:scale(2.2) rotate(calc(var(--r) * -1));box-shadow:0 0 0 1px rgba(0,0,0,.08),0 18px 40px -10px rgba(30,20,10,.55),0 6px 12px rgba(30,20,10,.25)}
-.slot:has(.pic:hover),.slot:has(.pic:focus-visible),.slot:has(.pic.zoom){z-index:5}
+.post .pic:focus-visible img{transform:scale(2.2) rotate(calc(var(--r) * -1));box-shadow:0 0 0 1px rgba(0,0,0,.08),0 18px 40px -10px rgba(30,20,10,.55),0 6px 12px rgba(30,20,10,.25)}
+@media(hover:hover){.post .pic:hover img{transform:scale(2.2) rotate(calc(var(--r) * -1));box-shadow:0 0 0 1px rgba(0,0,0,.08),0 18px 40px -10px rgba(30,20,10,.55),0 6px 12px rgba(30,20,10,.25)}}
+.slot:has(.pic:focus-visible){z-index:5}@media(hover:hover){.slot:has(.pic:hover){z-index:5}}
 .post .back{position:relative;border-left:1px solid #cfc7b5;padding-left:9%;padding-top:clamp(64px,10vw,84px);display:flex;flex-direction:column;justify-content:flex-end;gap:2px}
 .post .line{border-bottom:1px solid #cfc7b5;font:12px/1.9 'DM Mono',ui-monospace,monospace;color:#3f3c36;line-height:1.35;padding:5px 0 3px;min-height:23px}
 .post .line b{font-weight:500;color:#1d1c1a}
@@ -236,12 +237,16 @@ body.stamping .tool{display:block}
 .ink svg{display:block;width:100%;height:auto}
 .stamp-hint{position:fixed;left:50%;bottom:18px;z-index:61;transform:translateX(-50%) rotate(-1.5deg);display:none;padding:8px 16px 9px;border:0;background:#fbf8f1;box-shadow:var(--sh-paper);color:var(--pen);font:600 20px/1 Caveat,cursive;white-space:nowrap}
 body.stamping .stamp-hint{display:block;cursor:pointer!important}
+.stamp-hint.touch{top:calc(12px + env(safe-area-inset-top));bottom:auto;padding:12px 20px 13px;font-size:23px;border:1.5px solid var(--pen);border-radius:999px;transform:translateX(-50%)}
+.stamp-how{display:none;position:fixed;left:50%;top:calc(80px + env(safe-area-inset-top));z-index:61;transform:translateX(-50%) rotate(-1.5deg);padding:6px 12px 7px;background:#fbf8f1;box-shadow:var(--sh-paper);font:600 19px/1 Caveat,cursive;color:var(--ink);pointer-events:none;white-space:nowrap}
+body.stamping .stamp-how{display:block}
+@media(hover:hover){body.stamping .stamp-how{display:none}}
 :root{--sw:clamp(62px,9vw,76px)}
 .placard .imp{position:absolute;width:clamp(62px,9vw,76px);color:var(--blue);mix-blend-mode:multiply;pointer-events:none;opacity:0;animation:inkin .5s .3s forwards}
 .placard .imp svg{display:block;width:100%;height:auto}
 @keyframes inkin{from{opacity:0;transform:var(--tf) scale(1.08)}to{opacity:var(--io);transform:var(--tf)}}
 .placard .sig{font:500 11.5px/1 'DM Mono',ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#625c51;margin-top:22px}
-@media(max-width:620px){.post .pic:hover img,.post .pic.zoom img{transform:scale(1.7)}.ledge{grid-template-columns:1fr;gap:56px;padding:0 10px;margin-bottom:40px}.ledge::after{display:none}.slot .lip{display:block;margin:0 -10px}.post{transform:rotate(calc(var(--r) * .6))}}
+@media(max-width:620px){.ledge{grid-template-columns:1fr;gap:56px;padding:0 10px;margin-bottom:40px}.ledge::after{display:none}.slot .lip{display:block;margin:0 -10px}.post{transform:rotate(calc(var(--r) * .6))}}
 /* red pen */
 :root{--pen:#d6392b;--sh-paper:0 1px 2px rgba(60,40,20,.22),0 10px 18px -8px rgba(60,40,20,.3);--sh-paper-lift:0 2px 3px rgba(60,40,20,.24),0 16px 26px -10px rgba(60,40,20,.4)}
 ::selection{background:rgba(214,57,43,.22);color:inherit}
@@ -276,13 +281,15 @@ mark.hl.inked{background-size:100% 72%}
 .by{display:block;width:260px;margin:4px auto 24px}
 footer{max-width:728px;margin:0 auto;padding:0 20px 48px;font:13px/1 'DM Mono',ui-monospace,monospace;color:#625c51;display:flex;justify-content:space-between}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-/* wide screens: same sizes, roomier layout. Text stays in its column; the gallery and shelf spread out */
+/* wide screens: one shared column. Gallery and shelf run edge to edge; text starts on the same left edge */
 @media(min-width:1380px){
-  main{max-width:1340px}
-  main>*:not(.wall):not(.posts){max-width:728px;margin-left:calc((100% - 728px) / 2);margin-right:auto}
+  main{max-width:1280px}
+  main>*:not(.wall):not(.posts){max-width:760px;margin-left:0;margin-right:auto}
   main>.snd{display:flex;width:max-content}
-  .wall{aspect-ratio:auto;display:flex;flex-wrap:wrap;justify-content:center;column-gap:55px;row-gap:46px;align-items:flex-start;margin:40px 0 100px}
+  main>.signoff{max-width:none;margin-left:auto}
+  .wall{aspect-ratio:auto;display:grid;grid-template-columns:repeat(5,216px);justify-content:space-between;row-gap:46px;align-items:start;margin:40px 0 100px}
   .piece{position:relative;left:auto;top:auto;width:216px;height:auto;margin-top:var(--dy,0)}
+  .piece:nth-child(n+6){left:calc((100% + (1240px - 5 * 216px) / 4) / 2)}
   .piece .label{position:static;margin-top:10px}
   .piece .frame{height:auto;aspect-ratio:var(--ar)}
   .piece:nth-child(1){--dy:0}.piece:nth-child(2){--dy:46px}.piece:nth-child(3){--dy:14px}.piece:nth-child(4){--dy:52px}.piece:nth-child(5){--dy:6px}
@@ -460,7 +467,7 @@ footer{max-width:728px;margin:0 auto;padding:0 20px 48px;font:13px/1 'DM Mono',u
     } else penMarks.forEach(m => m.classList.add("inked"));
   }
   const touch = matchMedia("(hover: none)").matches;
-  if (touch) { const em = document.querySelector(".snd em"); if (em) em.textContent = "tap a frame"; }
+  if (touch) { const em = document.querySelector(".snd em"); if (em) em.textContent = "tap a frame · tap away to stop"; }
   // testimonials: a little stack of note cards you flip through
   { const box = document.querySelector(".rbox"), deck = box.querySelector(".deck"), cards = [...deck.querySelectorAll(".ic")], n = cards.length;
     const count = box.querySelector(".count"), dots = box.querySelector(".dots");
@@ -504,13 +511,13 @@ footer{max-width:728px;margin:0 auto;padding:0 20px 48px;font:13px/1 'DM Mono',u
   }
   // sound
   let sound = true; const snd = document.querySelector(".snd");
-  snd.addEventListener("click", () => { sound = !sound; snd.setAttribute("aria-pressed", sound); snd.querySelector("span").textContent = sound ? "sound on" : "sound off"; snd.querySelector("em").textContent = sound ? (touch ? "tap a frame" : "hover a frame") : "tap to turn on"; document.querySelectorAll(".frame video").forEach(v => { v.muted = !sound; }); });
+  snd.addEventListener("click", () => { sound = !sound; snd.setAttribute("aria-pressed", sound); snd.querySelector("span").textContent = sound ? "sound on" : "sound off"; snd.querySelector("em").textContent = sound ? (touch ? "tap a frame · tap away to stop" : "hover a frame") : "tap to turn on"; document.querySelectorAll(".frame video").forEach(v => { v.muted = !sound; }); });
   // browsers only allow sound after a first click or tap anywhere on the page: once that happens, a playing clip gets its sound back
   addEventListener("pointerdown", () => { if (sound) document.querySelectorAll(".frame.on video").forEach(v => { v.muted = false; }); }, { once: true, capture: true });
   // postcards flip (a tap on the card image zooms on phones instead)
   document.querySelectorAll(".flip").forEach(fl => {
     const go = () => fl.parentElement.classList.toggle("flipped");
-    fl.addEventListener("click", e => { if (touch && e.target.closest(".pic") && !fl.parentElement.classList.contains("flipped")) return; go(); });
+    fl.addEventListener("click", () => go());
     fl.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
   });
   // the stamp: hover turns it into a rubber stamp, click picks it up, then click anywhere to stamp the page
@@ -521,8 +528,10 @@ footer{max-width:728px;margin:0 auto;padding:0 20px 48px;font:13px/1 'DM Mono',u
     const tool = document.createElement("div"); tool.className = "tool"; tool.setAttribute("aria-hidden", "true");
     tool.innerHTML = '<div class="in">' + hdl.replace(' aria-hidden="true"', '') + '<div class="face">' + logo + '</div></div>';
     const hint = document.createElement("button"); hint.type = "button"; hint.className = "stamp-hint";
-    hint.textContent = touch ? "tap anywhere to stamp · tap here to put it back" : "click anywhere to stamp · esc to put it back";
-    document.body.append(tool, hint);
+    hint.textContent = touch ? "put the stamp down \u00d7" : "click anywhere to stamp · esc to put it back";
+    if (touch) hint.classList.add("touch");
+    const how = document.createElement("div"); how.className = "stamp-how"; how.setAttribute("aria-hidden", "true"); how.textContent = "tap anywhere to stamp";
+    document.body.append(tool, hint, how);
     let on = false; const inks = [];
     const move = e => { tool.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; };
     const up = e => { on = true; document.body.classList.add("stamping"); if (e && e.clientX) move(e); };
@@ -544,13 +553,12 @@ footer{max-width:728px;margin:0 auto;padding:0 20px 48px;font:13px/1 'DM Mono',u
     addEventListener("click", e => {
       if (!on) return;
       e.preventDefault(); e.stopPropagation();
-      if (e.target === hint || e.target.closest(".placard .chop")) return down();
+      if (e.target === hint || e.target.closest(".stamp-hint") || e.target.closest(".placard .chop")) return down();
       stamp(e);
     }, true);
   }
   // pets: tap to show on phones
   document.querySelectorAll(".pet").forEach(p => p.addEventListener("click", () => { const on = p.classList.contains("show"); document.querySelectorAll(".pet.show").forEach(q => q.classList.remove("show")); if (!on) p.classList.add("show"); }));
-  if (touch) document.querySelectorAll(".post .pic").forEach(p => p.addEventListener("click", () => { const z = p.classList.contains("zoom"); document.querySelectorAll(".pic.zoom").forEach(q => q.classList.remove("zoom")); if (!z) p.classList.add("zoom"); }));
   document.querySelectorAll(".frame").forEach(fr => {
     const v = fr.querySelector("video");
     const on = () => { fr.classList.add("on"); v.muted = !sound; v.currentTime = 0; v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); };
@@ -560,6 +568,13 @@ footer{max-width:728px;margin:0 auto;padding:0 20px 48px;font:13px/1 'DM Mono',u
     if (!touch) fr.addEventListener("focus", on);
     fr.addEventListener("blur", off);
   });
+  // phones: tapping anywhere else, or scrolling a playing frame out of view, stops it
+  if (touch) {
+    const stopAll = except => document.querySelectorAll(".frame.on").forEach(o => o !== except && o.dispatchEvent(new Event("blur")));
+    document.addEventListener("pointerdown", e => { const f = e.target.closest && e.target.closest(".frame.on"); stopAll(f); }, true);
+    const seen = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting && e.target.classList.contains("on")) e.target.dispatchEvent(new Event("blur")); }), { threshold: 0 });
+    document.querySelectorAll(".frame").forEach(f => seen.observe(f));
+  }
 }
 </script>
 </body>
