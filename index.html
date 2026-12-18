@@ -281,6 +281,12 @@ mark.hl.inked{background-size:100% 72%}
 .by{display:block;width:260px;margin:4px auto 24px}
 footer{max-width:728px;margin:0 auto;padding:0 20px 48px;font:13px/1 'DM Mono',ui-monospace,monospace;color:#625c51;display:flex;justify-content:space-between}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* swap faces halfway through the flip (some phone browsers ignore backface-visibility on the photo) */
+.flip .post{transition:visibility 0s .38s}.slot.flipped .flip .post{visibility:hidden}
+.note{visibility:hidden;transition:visibility 0s .38s}.slot.flipped .note{visibility:visible}
+.piece .label .yt{color:var(--pen);font-weight:500}
+@media(hover:hover){.piece .label .yt{display:none}}
+@media(hover:none){body:not(.stamping) .placard .chop .tip{opacity:1}.chop .tip svg{width:24px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:-6px}}
 </style>
 </head>
 <body>
@@ -375,7 +381,7 @@ footer{max-width:728px;margin:0 auto;padding:0 20px 48px;font:13px/1 'DM Mono',u
       <a class="frame" href="https://www.youtube.com/${yt[n]}" target="_blank" rel="noopener" aria-label="${esc(n)} on YouTube"><div class="mat ${pattern[n]}" style="--c:${matColor[n]};--a:${accent[n]}">
         <div class="cover"><img src="img/${f}.jpg" alt="${esc(n)} cover art" loading="lazy"><video src="clips/${f}.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
       </div></a>
-      <div class="label"><a href="https://www.youtube.com/${yt[n]}" target="_blank" rel="noopener" tabindex="-1"><b>${esc(n)}</b></a><br>${esc(host)}${stat[n] ? `<br><span class="stat">${esc(stat[n])}</span>` : ""}</div>
+      <div class="label"><a href="https://www.youtube.com/${yt[n]}" target="_blank" rel="noopener" tabindex="-1"><b>${esc(n)}</b><span class="yt" aria-hidden="true"> &#8599;</span></a><br>${esc(host)}${stat[n] ? `<br><span class="stat">${esc(stat[n])}</span>` : ""}</div>
     </div>`;
   }).join("");
 
@@ -449,7 +455,7 @@ footer{max-width:728px;margin:0 auto;padding:0 20px 48px;font:13px/1 'DM Mono',u
     } else penMarks.forEach(m => m.classList.add("inked"));
   }
   const touch = matchMedia("(hover: none)").matches;
-  if (touch) { const em = document.querySelector(".snd em"); if (em) em.textContent = "tap a frame · tap away to stop"; }
+  if (touch) { const em = document.querySelector(".snd em"); if (em) em.textContent = "tap a frame to play or pause"; }
   // testimonials: a little stack of note cards you flip through
   { const box = document.querySelector(".rbox"), deck = box.querySelector(".deck"), cards = [...deck.querySelectorAll(".ic")], n = cards.length;
     const count = box.querySelector(".count"), dots = box.querySelector(".dots");
@@ -493,7 +499,7 @@ footer{max-width:728px;margin:0 auto;padding:0 20px 48px;font:13px/1 'DM Mono',u
   }
   // sound
   let sound = true; const snd = document.querySelector(".snd");
-  snd.addEventListener("click", () => { sound = !sound; snd.setAttribute("aria-pressed", sound); snd.querySelector("span").textContent = sound ? "sound on" : "sound off"; snd.querySelector("em").textContent = sound ? (touch ? "tap a frame · tap away to stop" : "hover a frame") : "tap to turn on"; document.querySelectorAll(".frame video").forEach(v => { v.muted = !sound; }); });
+  snd.addEventListener("click", () => { sound = !sound; snd.setAttribute("aria-pressed", sound); snd.querySelector("span").textContent = sound ? "sound on" : "sound off"; snd.querySelector("em").textContent = sound ? (touch ? "tap a frame to play or pause" : "hover a frame") : "tap to turn on"; document.querySelectorAll(".frame video").forEach(v => { v.muted = !sound; }); });
   // browsers only allow sound after a first click or tap anywhere on the page: once that happens, a playing clip gets its sound back
   addEventListener("pointerdown", () => { if (sound) document.querySelectorAll(".frame.on video").forEach(v => { v.muted = false; }); }, { once: true, capture: true });
   // postcards flip (a tap on the card image zooms on phones instead)
@@ -505,7 +511,7 @@ footer{max-width:728px;margin:0 auto;padding:0 20px 48px;font:13px/1 'DM Mono',u
   // the stamp: hover turns it into a rubber stamp, click picks it up, then click anywhere to stamp the page
   { const chop = document.querySelector(".placard .chop"), logo = chop.querySelector("svg").outerHTML;
     const hdl = '<svg class="hdl" viewBox="0 0 60 64" aria-hidden="true"><defs><linearGradient id="wd" x1="0" x2="1"><stop offset="0" stop-color="#4a2a15"/><stop offset=".35" stop-color="#8a5631"/><stop offset=".6" stop-color="#6b3f22"/><stop offset="1" stop-color="#3e2210"/></linearGradient></defs><ellipse cx="30" cy="11" rx="13" ry="10" fill="url(#wd)"/><ellipse cx="26" cy="7" rx="5" ry="2.6" fill="#b07a4c" opacity=".55"/><path d="M24 19h12l2 22H22z" fill="url(#wd)"/><rect x="4" y="40" width="52" height="16" rx="3" fill="url(#wd)"/><rect x="4" y="40" width="52" height="3" rx="1.5" fill="#a46c41" opacity=".6"/><rect x="2" y="55" width="56" height="7" rx="1.5" fill="#22201d"/></svg>';
-    chop.insertAdjacentHTML("afterbegin", hdl + '<span class="tip">pick me up!</span>');
+    chop.insertAdjacentHTML("afterbegin", hdl + '<span class="tip">' + (touch ? 'tap to pick me up! <svg viewBox="0 0 24 19" aria-hidden="true"><path d="M2 3c6 0 13 3 18 12M20 15l-5-1M20 15l1-5"/></svg>' : "pick me up!") + '</span>');
     chop.setAttribute("aria-label", "Pick up the stamp");
     const tool = document.createElement("div"); tool.className = "tool"; tool.setAttribute("aria-hidden", "true");
     tool.innerHTML = '<div class="in">' + hdl.replace(' aria-hidden="true"', '') + '<div class="face">' + logo + '</div></div>';
@@ -545,7 +551,7 @@ footer{max-width:728px;margin:0 auto;padding:0 20px 48px;font:13px/1 'DM Mono',u
     const v = fr.querySelector("video");
     const on = () => { fr.classList.add("on"); v.muted = !sound; v.currentTime = 0; v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); };
     const off = () => { fr.classList.remove("on"); v.pause(); };
-    if (touch) fr.addEventListener("click", e => { if (!fr.classList.contains("on")) { e.preventDefault(); document.querySelectorAll(".frame.on").forEach(o => o !== fr && o.dispatchEvent(new Event("blur"))); on(); } });
+    if (touch) fr.addEventListener("click", e => { e.preventDefault(); if (fr.classList.contains("on")) return off(); document.querySelectorAll(".frame.on").forEach(o => o !== fr && o.dispatchEvent(new Event("blur"))); on(); });
     else { fr.addEventListener("mouseenter", on); fr.addEventListener("mouseleave", off); }
     if (!touch) fr.addEventListener("focus", on);
     fr.addEventListener("blur", off);
