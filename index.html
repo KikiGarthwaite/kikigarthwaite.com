@@ -22,7 +22,7 @@
 <style>
 .intro{font-size:17px;line-height:1.75;margin:clamp(48px,9vw,96px) 0 40px;max-width:600px}
 h1,h3,h4,.txt h5{font-variation-settings:"SOFT" 100}
-:root{--bg:#e5e0d3;--ink:#4c4942;--black:#1d1c1a;--red:#bf3f2c;--paper:#f3f1eb;--rule:#d3cdbd;--sage:#c6c8b9;--blue:#1747f5}
+:root{--bg:#e5e0d3;--ink:#4c4942;--black:#1d1c1a;--red:#d6392b;--paper:#f3f1eb;--rule:#d3cdbd;--sage:#c6c8b9;--blue:#2142d4}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;overflow-x:clip}
 body{background:var(--bg);color:var(--ink);font:16px/1.75 'DM Mono',ui-monospace,monospace;-webkit-font-smoothing:antialiased}
@@ -51,7 +51,7 @@ hr{border:0;height:1px;background:var(--rule);margin:32px 0}
 .crease{position:relative;background:
   repeating-linear-gradient(90deg,transparent 0 calc(16.66% - 1px),rgba(70,60,40,.07) calc(16.66% - 1px) 16.66%,rgba(255,255,255,.7) 16.66% calc(16.66% + 1px)),
   repeating-linear-gradient(180deg,transparent 0 calc(25% - 1px),rgba(70,60,40,.06) calc(25% - 1px) 25%,rgba(255,255,255,.6) 25% calc(25% + 1px)),
-  var(--paper);box-shadow:0 1px 2px rgba(60,50,30,.18),0 6px 18px -6px rgba(60,50,30,.2)}
+  var(--paper);box-shadow:var(--sh-paper)}
 .crease::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .3 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 .define{padding:clamp(22px,5vw,40px) clamp(22px,6vw,56px);font:500 clamp(15px,2.2vw,19px)/1.55 'DM Mono',ui-monospace,monospace;color:#262420;margin:8px 0 24px}
 .define div{padding-left:1.2em}
@@ -104,7 +104,7 @@ hr{border:0;height:1px;background:var(--rule);margin:32px 0}
 .snd span::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M1 4C20 2 45 5 70 3s22 0 28-1' fill='none' stroke='%23c8352b' stroke-width='1.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;clip-path:inset(0 100% 0 0);transition:clip-path .35s}
 .snd:hover span::after,.snd:focus-visible span::after{clip-path:inset(0 0 0 0)}
 .snd .w,.snd .x{transition:opacity .2s}.snd[aria-pressed="true"] .x{opacity:0}.snd[aria-pressed="false"] .w{opacity:0}
-.snd em{font:inherit;font-size:.72em;color:#9a8f80;font-style:normal;margin-left:4px}
+.snd em{font:inherit;font-size:.72em;color:#625c51;font-style:normal;margin-left:4px}
 .piece .mat{position:relative;height:100%;aspect-ratio:auto;padding:0;display:flex;align-items:center;justify-content:center;background-color:#f1e9d8;box-shadow:inset 0 8px 12px -4px rgba(0,0,0,.45),inset 7px 0 10px -5px rgba(0,0,0,.35),inset -2px 0 4px rgba(0,0,0,.15)}
 .piece .mat::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .3 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
 .mat.stripe{background-image:linear-gradient(90deg,var(--c) 55%,transparent 55%);background-size:calc(100% / 12) 100%}
@@ -122,7 +122,7 @@ hr{border:0;height:1px;background:var(--rule);margin:32px 0}
 @media(max-width:620px){.wall{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:40px 18px;align-items:end}.piece{position:relative;left:auto;top:auto;width:auto;height:auto}.piece .frame{height:auto;aspect-ratio:var(--ar)}.piece .label{position:static;margin-top:8px}}
 /* branding postcards */
 .posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 30px;margin:22px 0 56px;padding:0 6px}
-.post{margin:0;position:relative;aspect-ratio:1.5;background:#fbf8f1;padding:7% 6% 6%;display:grid;grid-template-columns:54% 1fr;gap:5%;transform:rotate(var(--r)) translateY(var(--dy,0));box-shadow:0 1px 2px rgba(60,40,20,.22),0 10px 18px -8px rgba(60,40,20,.3);transition:transform .3s}
+.post{margin:0;position:relative;aspect-ratio:1.5;background:#fbf8f1;padding:7% 6% 6%;display:grid;grid-template-columns:54% 1fr;gap:5%;transform:rotate(var(--r)) translateY(var(--dy,0));box-shadow:var(--sh-paper);transition:transform .3s}
 .post:hover{transform:rotate(0) translateY(-4px)}
 .post::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .32 0 0 0 .25 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 .post .pic{align-self:center;position:relative;z-index:2;cursor:zoom-in;outline:none}
@@ -140,30 +140,29 @@ hr{border:0;height:1px;background:var(--rule);margin:32px 0}
 .post .mark{position:absolute;top:6%;right:clamp(22px,3.6vw,32px);width:clamp(84px,13vw,112px);color:var(--c);opacity:.8;mix-blend-mode:multiply;transform:rotate(-12deg);pointer-events:none}
 @media(max-width:620px){.posts{grid-template-columns:1fr;gap:34px}.post{padding:6%}}
 /* one ink, one paper, one wood: shared pieces */
-.rbox{position:relative;margin:24px 0 10px;padding-top:58px}
-.deck{display:grid;position:relative;perspective:1400px;margin:0 4%}
-.ic{grid-area:1/1;position:relative;margin:0;background:#fdfbf5;padding:20px 26px 84px;border-radius:3px;box-shadow:0 1px 2px rgba(60,40,20,.25),0 6px 14px -8px rgba(60,40,20,.35);transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,.7,.3,1),filter .5s;cursor:pointer;
-  background-image:linear-gradient(#fdfbf5,#fdfbf5),repeating-linear-gradient(180deg,transparent 0 25px,rgba(90,140,200,.28) 25px 26px);background-size:100% 64px,100% 100%;background-repeat:no-repeat,repeat;background-position:0 0,0 16px}
+.rbox{position:relative;margin:30px 0 10px}
+.deck{display:grid;position:relative;margin:0 6% 0 4%;outline:none;touch-action:pan-y}
+.ic{grid-area:1/1;position:relative;margin:0;background:#fbf8f1;padding:22px 30px 30px;border-radius:3px;box-shadow:var(--sh-paper);transform-origin:50% 60%;transition:transform .45s cubic-bezier(.3,.7,.3,1),opacity .3s;cursor:pointer;user-select:none;
+  background-image:linear-gradient(#fbf8f1,#fbf8f1),repeating-linear-gradient(180deg,transparent 0 25px,rgba(90,140,200,.26) 25px 26px);background-size:100% 64px,100% 100%;background-repeat:no-repeat,repeat;background-position:0 0,0 16px}
 .ic::before{content:"";position:absolute;left:0;right:0;top:63px;height:1.5px;background:rgba(214,57,43,.55)}
 .ic::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:3px;opacity:.4;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .42 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-.ic figcaption{height:44px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;overflow:hidden}
+.ic:not(.front){box-shadow:0 1px 2px rgba(60,40,20,.18)}
+.ic figcaption{height:42px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;overflow:hidden}
 .ic figcaption b{font:600 25px/1 Caveat,cursive;color:var(--pen)}
-.ic figcaption span{font:11.5px/1.3 'DM Mono',ui-monospace,monospace;color:#7a7266;letter-spacing:.02em}
+.ic figcaption span{font:11.5px/1.3 'DM Mono',ui-monospace,monospace;color:#625c51;letter-spacing:.02em}
 .ic blockquote{margin:0;padding-top:6px;font:15.5px/26px 'Special Elite','Courier New',monospace;color:#2c2925}
 .ic blockquote p{margin:0 0 26px}.ic blockquote p:last-child{margin:0}
-.ic .tab{position:absolute;bottom:100%;left:calc(var(--tab) * (100% - 15%) / 5);width:15%;height:26px;margin-bottom:-1px;border:0;border-radius:6px 6px 0 0;background:#f1e6cc;box-shadow:0 -1px 2px rgba(60,40,20,.15);font:600 18px/26px Caveat,cursive;color:#8b3a2a;cursor:pointer;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ic.front .tab{background:#fdfbf5;color:var(--pen)}
-.ic .tab:hover{background:#fff6df}
-.boxfront{position:relative;z-index:30;height:96px;margin-top:-68px;border-radius:4px 4px 6px 6px;background:linear-gradient(160deg,#6e3f24,#4a2614 35%,#6a3a20 55%,#3f2012);box-shadow:inset 0 0 0 1px rgba(255,220,180,.12),inset 0 2px 0 rgba(255,220,180,.18),0 2px 3px rgba(40,20,10,.35),0 18px 26px -12px rgba(40,20,10,.55);display:flex;align-items:center;justify-content:center}
-.boxfront::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.35;mix-blend-mode:overlay;background:repeating-linear-gradient(176deg,rgba(255,255,255,.08) 0 2px,transparent 2px 7px,rgba(0,0,0,.08) 7px 8px,transparent 8px 15px)}
-.plate{position:relative;padding:5px 22px 7px;background:linear-gradient(180deg,#e3c98a,#b8924a 55%,#d8bc7a);border-radius:3px;box-shadow:inset 0 0 0 1px rgba(90,60,20,.35),0 1px 2px rgba(0,0,0,.4);font:600 21px/1 Caveat,cursive;color:#3b2a12}
-.plate::before,.plate::after{content:"";position:absolute;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f3e2b5,#7c6130)}
-.plate::before{left:7px}.plate::after{right:7px}
-.riffle{display:flex;justify-content:space-between;align-items:center;margin:14px 4% 0;font:600 20px/1 Caveat,cursive;color:var(--pen)}
+.ic .turn{position:absolute;right:16px;bottom:8px;font:600 18px/1 Caveat,cursive;color:var(--pen);opacity:0;transition:opacity .25s;pointer-events:none}
+.ic.front:hover .turn{opacity:1}
+.riffle{display:flex;align-items:center;gap:14px;margin:22px 6% 0 4%;font:600 20px/1 Caveat,cursive;color:var(--pen)}
 .riffle button{border:0;background:none;padding:6px 2px;font:inherit;color:inherit;cursor:pointer}
 .riffle button:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
-.riffle .count{font:11.5px/1 'DM Mono',ui-monospace,monospace;color:#8a8478;letter-spacing:.1em}
-@media(max-width:620px){.deck{margin:0 2%}.ic{padding:16px 14px 84px;background-size:100% 90px,100% 100%;background-position:0 0,0 11px}.ic::before{top:89px}.ic figcaption{height:70px;flex-direction:column;align-items:flex-start;gap:4px}.ic blockquote{font-size:14px}.ic .tab{font-size:15px;padding:0 1px;width:15.5%;left:calc(var(--tab) * (100% - 15.5%) / 5)}}
+.riffle .next{margin-left:auto}
+.riffle .dots{display:flex;gap:7px;margin-left:auto}
+.riffle .dots i{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--pen);opacity:.55;transition:background .3s,opacity .3s}
+.riffle .dots i.on{background:var(--pen);opacity:1}
+.riffle .count{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:620px){.deck{margin:0 4% 0 2%}.ic{padding:16px 16px 26px;background-size:100% 90px,100% 100%;background-position:0 0,0 11px}.ic::before{top:89px}.ic figcaption{height:70px;flex-direction:column;align-items:flex-start;gap:4px}.ic blockquote{font-size:14px}.riffle{margin:20px 2% 0}}
 @media(prefers-reduced-motion:reduce){.ic{transition:none}}
 .kick{display:block;font:500 11.5px/1 'DM Mono',ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin:64px 0 -6px}
 .kick::before{content:"";display:inline-block;width:22px;height:2px;background:currentColor;vertical-align:middle;margin:-2px 10px 0 0}
@@ -180,7 +179,7 @@ main > .kick:first-of-type{margin-top:8px}
 .slot.flipped .flip{transform:rotateY(180deg)}
 .flip .post,.flip .post:hover{transform:none!important}
 .flip .post{backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.note{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fbf8f1;box-shadow:0 1px 2px rgba(60,40,20,.22),0 10px 18px -8px rgba(60,40,20,.3);padding:7% 8%;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.note{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fbf8f1;box-shadow:var(--sh-paper);padding:7% 8%;display:flex;flex-direction:column;justify-content:center;gap:6px}
 .note::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .32 0 0 0 .25 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 .fliphint{position:absolute;right:2%;top:-30px;display:flex;align-items:flex-end;gap:2px;color:var(--pen);font:600 19px/1 Caveat,cursive;white-space:nowrap;pointer-events:none;opacity:0;transform:rotate(2deg) translateY(4px);transition:opacity .25s,transform .25s;z-index:4}
 .fliphint svg{width:24px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transform:scaleX(-1) translateY(8px)}
@@ -189,7 +188,7 @@ main > .kick:first-of-type{margin-top:8px}
 @media(hover:none){.fliphint{opacity:.9;transform:rotate(2deg)}.fliphint b{font-size:0}.fliphint b::after{content:"tap to flip me over";font-size:19px}}
 .note p{margin:0;font:500 clamp(17px,2.5vw,21px)/1.3 Caveat,cursive;color:var(--pen);transform:rotate(-1.2deg)}
 .note .sig{font:600 clamp(18px,2.6vw,22px)/1 Caveat,cursive;color:var(--pen);align-self:flex-end;margin-top:6px;transform:rotate(-3deg)}
-.note .to{font:11px/1 'DM Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#8a8478;margin-bottom:4px}
+.note .to{font:11px/1 'DM Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#625c51;margin-bottom:4px}
 .flip .post::before{content:"";position:absolute;right:0;bottom:0;width:0;height:0;z-index:3;background:linear-gradient(315deg,var(--bg) 45%,#e6dcc8 50%,#f6f1e5 56%);box-shadow:-2px -2px 4px rgba(60,40,20,.15);transition:width .3s,height .3s}
 .flip:hover .post::before,.flip:focus-visible .post::before{width:30px;height:30px}
 .slot .lip{display:none}
@@ -199,7 +198,7 @@ main > .kick:first-of-type{margin-top:8px}
 .post .stamp i span{color:#1d1c1a}
 .post .mark{color:var(--blue);opacity:.85;filter:url(#stampInk)}
 /* artist statement placard */
-.placard{position:relative;background:#fbf8f1;padding:clamp(24px,5vw,40px) clamp(22px,5vw,44px) clamp(22px,4vw,32px);margin:26px 0 24px;box-shadow:0 1px 2px rgba(60,40,20,.22),0 10px 18px -8px rgba(60,40,20,.3)}
+.placard{position:relative;background:#fbf8f1;padding:clamp(24px,5vw,40px) clamp(22px,5vw,44px) clamp(22px,4vw,32px);margin:26px 0 24px;box-shadow:var(--sh-paper)}
 .placard::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .32 0 0 0 .25 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 .placard p{font:15.5px/1.85 'Special Elite','Courier New',monospace;color:#2a2622;letter-spacing:.01em}
 .placard p .k{position:relative;opacity:var(--o,1);transition:opacity 0s var(--t,0s)}
@@ -236,16 +235,20 @@ body.stamping .tool{display:block}
 .tool.down .in{transform:translate(-50%,calc(-100% + var(--sw) * .51 + 7px)) scale(.97)}
 .ink{position:absolute;z-index:55;width:var(--sw);color:var(--blue);mix-blend-mode:multiply;pointer-events:none;opacity:0;animation:inkin .35s forwards}
 .ink svg{display:block;width:100%;height:auto}
-.stamp-hint{position:fixed;left:50%;bottom:18px;z-index:61;transform:translateX(-50%) rotate(-1.5deg);display:none;padding:8px 16px 9px;border:0;background:#fbf8f1;box-shadow:0 1px 2px rgba(60,40,20,.2),0 10px 20px -8px rgba(60,40,20,.35);color:var(--pen);font:600 20px/1 Caveat,cursive;white-space:nowrap}
+.stamp-hint{position:fixed;left:50%;bottom:18px;z-index:61;transform:translateX(-50%) rotate(-1.5deg);display:none;padding:8px 16px 9px;border:0;background:#fbf8f1;box-shadow:var(--sh-paper);color:var(--pen);font:600 20px/1 Caveat,cursive;white-space:nowrap}
 body.stamping .stamp-hint{display:block;cursor:pointer!important}
 :root{--sw:clamp(62px,9vw,76px)}
 .placard .imp{position:absolute;width:clamp(62px,9vw,76px);color:var(--blue);mix-blend-mode:multiply;pointer-events:none;opacity:0;animation:inkin .5s .3s forwards}
 .placard .imp svg{display:block;width:100%;height:auto}
 @keyframes inkin{from{opacity:0;transform:var(--tf) scale(1.08)}to{opacity:var(--io);transform:var(--tf)}}
-.placard .sig{font:500 11.5px/1 'DM Mono',ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#8a8478;margin-top:22px}
+.placard .sig{font:500 11.5px/1 'DM Mono',ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#625c51;margin-top:22px}
 @media(max-width:620px){.post .pic:hover img,.post .pic.zoom img{transform:scale(1.7)}.ledge{grid-template-columns:1fr;gap:56px;padding:0 10px;margin-bottom:40px}.ledge::after{display:none}.slot .lip{display:block;margin:0 -10px}.post{transform:rotate(calc(var(--r) * .6))}}
 /* red pen */
-:root{--pen:#d6392b}
+:root{--pen:#d6392b;--sh-paper:0 1px 2px rgba(60,40,20,.22),0 10px 18px -8px rgba(60,40,20,.3);--sh-paper-lift:0 2px 3px rgba(60,40,20,.24),0 16px 26px -10px rgba(60,40,20,.4)}
+::selection{background:rgba(214,57,43,.22);color:inherit}
+:is(a,button,[tabindex],summary):focus-visible{outline:2px solid var(--pen)!important;outline-offset:3px;border-radius:2px}
+.signoff{margin:88px 0 56px;text-align:center;font:600 30px/1.1 Caveat,cursive;color:var(--pen);transform:rotate(-2deg)}
+.signoff span{display:block;margin-top:6px;font-size:22px;color:var(--ink)}
 .pen{position:relative;white-space:nowrap}
 .pen.o{margin:0 .18em}
 .pen svg{position:absolute;pointer-events:none;overflow:visible;fill:none;stroke:var(--pen);stroke-linecap:round;stroke-linejoin:round}
@@ -258,21 +261,21 @@ body.stamping .stamp-hint{display:block;cursor:pointer!important}
 .pen.u svg{left:-.1em;width:calc(100% + .2em);bottom:-.32em;height:.5em;stroke-width:2.2}
 .pen path,.heart path{stroke-dasharray:4;stroke-dashoffset:4;transition:stroke-dashoffset .9s cubic-bezier(.5,0,.2,1) var(--d,0s)}
 .inked path{stroke-dashoffset:0}
-mark.hl{color:inherit;background:linear-gradient(100deg,transparent .2em,rgba(230,70,50,.3) .35em,rgba(230,70,50,.36) 60%,rgba(230,70,50,.26) calc(100% - .3em),transparent) 0 62%/0 72% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .12em;transition:background-size 1.1s cubic-bezier(.5,0,.2,1) .2s}
+mark.hl{color:inherit;background:linear-gradient(100deg,transparent .2em,rgba(214,57,43,.3) .35em,rgba(214,57,43,.36) 60%,rgba(214,57,43,.26) calc(100% - .3em),transparent) 0 62%/0 72% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .12em;transition:background-size 1.1s cubic-bezier(.5,0,.2,1) .2s}
 mark.hl.inked{background-size:100% 72%}
 .heart{display:inline-block;width:1.2em;height:1em;margin-left:.3em;vertical-align:-.15em}
 .heart svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--pen);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 @media(prefers-reduced-motion:reduce){.pen path,.heart path{stroke-dashoffset:0}mark.hl{background-size:100% 72%}}
 /* pet polaroids */
 .pet{position:relative;cursor:pointer;outline:none;border-bottom:1.5px dotted rgba(214,57,43,.55)}
-.polaroid{position:absolute;left:50%;bottom:calc(100% + 10px);width:clamp(120px,22vw,150px);padding:8px 8px 0;background:#fdfcf8;box-shadow:0 2px 4px rgba(0,0,0,.18),0 14px 24px -8px rgba(40,25,10,.4);transform:translateX(-50%) rotate(var(--pr)) translateY(8px) scale(.85);transform-origin:50% 100%;opacity:0;pointer-events:none;transition:opacity .25s,transform .45s cubic-bezier(.3,1.5,.4,1);z-index:6}
+.polaroid{position:absolute;left:50%;bottom:calc(100% + 10px);width:clamp(120px,22vw,150px);padding:8px 8px 0;background:#fbf8f1;box-shadow:var(--sh-paper-lift);transform:translateX(-50%) rotate(var(--pr)) translateY(8px) scale(.85);transform-origin:50% 100%;opacity:0;pointer-events:none;transition:opacity .25s,transform .45s cubic-bezier(.3,1.5,.4,1);z-index:6}
 .polaroid img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
 .polaroid b{display:block;font:600 21px/1 Caveat,cursive;color:#2a2622;text-align:center;padding:7px 0 9px;font-weight:600}
 .pet:hover .polaroid,.pet:focus-visible .polaroid,.pet.show .polaroid{opacity:1;transform:translateX(-50%) rotate(var(--pr)) translateY(0) scale(1)}
 .polaroid::before{content:"";position:absolute;top:-9px;left:50%;width:46px;height:16px;transform:translateX(-50%) rotate(3deg);background:rgba(232,224,203,.8);box-shadow:0 1px 1px rgba(0,0,0,.08)}
 /* by-line stamp */
 .by{display:block;width:260px;margin:4px auto 24px}
-footer{max-width:728px;margin:0 auto;padding:0 20px 48px;font:13px/1 'DM Mono',ui-monospace,monospace;color:#8a8478;display:flex;justify-content:space-between}
+footer{max-width:728px;margin:0 auto;padding:0 20px 48px;font:13px/1 'DM Mono',ui-monospace,monospace;color:#625c51;display:flex;justify-content:space-between}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -303,16 +306,15 @@ footer{max-width:728px;margin:0 auto;padding:0 20px 48px;font:13px/1 'DM Mono',u
   <span class="kick">Testimonials</span>
   <h3 id="words">Kind words</h3>
   <div class="rbox" aria-roledescription="carousel" aria-label="Testimonials">
-    <div class="deck">
-      <figure class="ic" data-i="0" style="--tab:0"><button class="tab" type="button" aria-label="Show Lenny Rachitsky&rsquo;s note">Lenny</button><figcaption><b>Lenny Rachitsky</b><span>Entrepreneur, investor and host of Lenny&rsquo;s Podcast</span></figcaption><blockquote><p>&ldquo;Pen Name Consulting has been <mark class="hl">essential in helping me grow one of the world&rsquo;s biggest tech podcasts</mark>. They&rsquo;ve taken the weight off my shoulders&mdash;everything from the nitty-gritty editing and show notes to handling scheduling and sponsorships. What I appreciate most is their relentless focus on quality and making the process seamless for me, so I can focus on the content and the conversations. The team is not just incredibly good at what they do, but they&rsquo;re also genuinely fun to work with. If you want a team that&rsquo;s professional, meticulous, and truly committed to elevating your brand, Pen Name Consulting is the partner you need.&rdquo;</p></blockquote></figure>
-      <figure class="ic" data-i="1" style="--tab:1"><button class="tab" type="button" aria-label="Show Arnold Schwarzenegger&rsquo;s note">Arnold</button><figcaption><b>Arnold Schwarzenegger</b><span>Host, Arnold&rsquo;s Pump Club</span></figcaption><blockquote><p>&ldquo;Some people talk to get attention. Others perform so well that you can&rsquo;t help but notice them. If you want to stand out rather than blend in, the Pen Name team is <mark class="hl">in a class of their own</mark>.&rdquo;</p></blockquote></figure>
-      <figure class="ic" data-i="2" style="--tab:2"><button class="tab" type="button" aria-label="Show Brian Sabin&rsquo;s note">Brian</button><figcaption><b>Brian Sabin</b><span>Chief Content Officer, Pen Name Consulting</span></figcaption><blockquote><p>&ldquo;Kiki is one of those rare talents <mark class="hl">capable of completing within hours a project that would take mere mortals a matter of days</mark> (or more). She&rsquo;s astute and observant, which makes her an extremely fast learner. She&rsquo;s both very creative and exceptionally well-organized. Above all, she&rsquo;s an unfailingly positive and cheerful presence on the team. Highly recommended is an understatement.&rdquo;</p></blockquote></figure>
-      <figure class="ic" data-i="3" style="--tab:3"><button class="tab" type="button" aria-label="Show Jill McWilliams&rsquo;s note">Jill</button><figcaption><b>Jill McWilliams</b><span>Event &amp; Guest Relations Coordinator, UMC</span></figcaption><blockquote><p>&ldquo;Kiki is <mark class="hl">a dream to work with</mark>. She is incredibly organized and always has her work done ahead of time. It&rsquo;s going to be a very long and difficult process to try to find another Kiki, if I can even come close. The firm astute enough to hire her will be perceptive enough to know what they have in her and how lucky they are.&rdquo;</p></blockquote></figure>
-      <figure class="ic" data-i="4" style="--tab:4"><button class="tab" type="button" aria-label="Show Sue Dangel&rsquo;s note">Sue</button><figcaption><b>Sue Dangel</b><span>Building Manager, UMC</span></figcaption><blockquote><p>&ldquo;Kiki has all of the problem solving skills ANY team would want, and her emotional intelligence (EI) and emotional leadership (EL) is <mark class="hl">off the charts</mark>. I would suffice it to say, it&rsquo;s likely Kiki could do just about anything, and do it extremely well. She is a true leader and has the capabilities and skills that will enhance any environment.&rdquo;</p></blockquote></figure>
-      <figure class="ic" data-i="5" style="--tab:5"><button class="tab" type="button" aria-label="Show Brandon Slade&rsquo;s note">Brandon</button><figcaption><b>Brandon Slade</b><span>Founder &amp; CEO, Untapped Learning</span></figcaption><blockquote><p>&ldquo;Immediately upon meeting Kiki, her strong social skills, intellect and motivation to improve were apparent. &hellip; She designed a research-based application in order to assist students with ADHD, dyslexia, and anxiety thrive in school. &hellip; Our entire organization was amazed with Kiki&rsquo;s ability to lead a team of software engineers and design a product which was best for our students, mentors, and families. Kiki has my and all of the employees at Untapped Learning&rsquo;s <mark class="hl">highest level of recommendation</mark>.&rdquo;</p></blockquote></figure>
+    <div class="deck" tabindex="0" aria-label="Testimonial cards. Use the arrow keys to flip.">
+      <figure class="ic" data-i="0" style="--tab:0"><figcaption><b>Lenny Rachitsky</b><span>Entrepreneur, investor and host of Lenny&rsquo;s Podcast</span></figcaption><blockquote><p>&ldquo;Pen Name Consulting has been <mark class="hl">essential in helping me grow one of the world&rsquo;s biggest tech podcasts</mark>. They&rsquo;ve taken the weight off my shoulders&mdash;everything from the nitty-gritty editing and show notes to handling scheduling and sponsorships. What I appreciate most is their relentless focus on quality and making the process seamless for me, so I can focus on the content and the conversations. The team is not just incredibly good at what they do, but they&rsquo;re also genuinely fun to work with. If you want a team that&rsquo;s professional, meticulous, and truly committed to elevating your brand, Pen Name Consulting is the partner you need.&rdquo;</p></blockquote><span class="turn" aria-hidden="true">next &rarr;</span></figure>
+      <figure class="ic" data-i="1" style="--tab:1"><figcaption><b>Arnold Schwarzenegger</b><span>Host, Arnold&rsquo;s Pump Club</span></figcaption><blockquote><p>&ldquo;Some people talk to get attention. Others perform so well that you can&rsquo;t help but notice them. If you want to stand out rather than blend in, the Pen Name team is <mark class="hl">in a class of their own</mark>.&rdquo;</p></blockquote><span class="turn" aria-hidden="true">next &rarr;</span></figure>
+      <figure class="ic" data-i="2" style="--tab:2"><figcaption><b>Brian Sabin</b><span>Chief Content Officer, Pen Name Consulting</span></figcaption><blockquote><p>&ldquo;Kiki is one of those rare talents <mark class="hl">capable of completing within hours a project that would take mere mortals a matter of days</mark> (or more). She&rsquo;s astute and observant, which makes her an extremely fast learner. She&rsquo;s both very creative and exceptionally well-organized. Above all, she&rsquo;s an unfailingly positive and cheerful presence on the team. Highly recommended is an understatement.&rdquo;</p></blockquote><span class="turn" aria-hidden="true">next &rarr;</span></figure>
+      <figure class="ic" data-i="3" style="--tab:3"><figcaption><b>Jill McWilliams</b><span>Event &amp; Guest Relations Coordinator, UMC</span></figcaption><blockquote><p>&ldquo;Kiki is <mark class="hl">a dream to work with</mark>. She is incredibly organized and always has her work done ahead of time. It&rsquo;s going to be a very long and difficult process to try to find another Kiki, if I can even come close. The firm astute enough to hire her will be perceptive enough to know what they have in her and how lucky they are.&rdquo;</p></blockquote><span class="turn" aria-hidden="true">next &rarr;</span></figure>
+      <figure class="ic" data-i="4" style="--tab:4"><figcaption><b>Sue Dangel</b><span>Building Manager, UMC</span></figcaption><blockquote><p>&ldquo;Kiki has all of the problem solving skills ANY team would want, and her emotional intelligence (EI) and emotional leadership (EL) is <mark class="hl">off the charts</mark>. I would suffice it to say, it&rsquo;s likely Kiki could do just about anything, and do it extremely well. She is a true leader and has the capabilities and skills that will enhance any environment.&rdquo;</p></blockquote><span class="turn" aria-hidden="true">next &rarr;</span></figure>
+      <figure class="ic" data-i="5" style="--tab:5"><figcaption><b>Brandon Slade</b><span>Founder &amp; CEO, Untapped Learning</span></figcaption><blockquote><p>&ldquo;Immediately upon meeting Kiki, her strong social skills, intellect and motivation to improve were apparent. &hellip; She designed a research-based application in order to assist students with ADHD, dyslexia, and anxiety thrive in school. &hellip; Our entire organization was amazed with Kiki&rsquo;s ability to lead a team of software engineers and design a product which was best for our students, mentors, and families. Kiki has my and all of the employees at Untapped Learning&rsquo;s <mark class="hl">highest level of recommendation</mark>.&rdquo;</p></blockquote><span class="turn" aria-hidden="true">next &rarr;</span></figure>
     </div>
-    <div class="boxfront" aria-hidden="true"><span class="plate">kind words</span></div>
-    <div class="riffle"><button class="prev" type="button" aria-label="Previous note">&larr; flip back</button><span class="count" aria-live="polite">1 of 6</span><button class="next" type="button" aria-label="Next note">flip forward &rarr;</button></div>
+    <div class="riffle"><button class="prev" type="button" aria-label="Previous card">&larr; back</button><span class="dots" aria-hidden="true"></span><span class="count" aria-live="polite">1 of 6</span><button class="next" type="button" aria-label="Next card">next &rarr;</button></div>
   </div>
 
   <span class="kick">About</span>
@@ -341,6 +343,7 @@ footer{max-width:728px;margin:0 auto;padding:0 20px 48px;font:13px/1 'DM Mono',u
     </g>
   </svg></span>
   </div>
+  <p class="signoff">thanks for stopping by!<span>&mdash; Kiki</span></p>
 </main>
 
 
@@ -442,44 +445,45 @@ footer{max-width:728px;margin:0 auto;padding:0 20px 48px;font:13px/1 'DM Mono',u
     } else penMarks.forEach(m => m.classList.add("inked"));
   }
   const touch = matchMedia("(hover: none)").matches;
-  // testimonials: a recipe box you flip through
-  { const box = document.querySelector(".rbox"), cards = [...box.querySelectorAll(".ic")], n = cards.length, count = box.querySelector(".count");
-    let f = 0;
-    const place = (anim) => cards.forEach((c, i) => {
-      const k = (i - f + n) % n;
-      c.style.zIndex = 20 - k;
-      c.style.transform = `translateY(${-k * 9}px)`;
-      c.style.filter = k ? `brightness(${1 - k * .035})` : "";
-      c.classList.toggle("front", !k); c.setAttribute("aria-hidden", k ? "true" : "false");
-      c.querySelector(".tab").setAttribute("aria-current", k ? "false" : "true");
-    });
-    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const go = (to) => {
-      to = (to + n) % n; if (to === f) return;
-      const fwd = (to - f + n) % n, leaving = [];
-      for (let j = 0; j < fwd; j++) leaving.push(cards[(f + j) % n]);
-      const back = fwd > n / 2 && leaving.length > 1 ? null : true;
-      f = to; count.textContent = `${f + 1} of ${n}`;
-      if (calm) return place();
-      // cards in front tip forward toward you, then slip in at the back of the box
-      leaving.forEach((c, j) => {
-        const from = c.style.transform, k = (cards.indexOf(c) - f + n) % n;
-        c.animate([{ transform: from, zIndex: 25 }, { transform: "translateY(34px) rotateX(-78deg)", zIndex: 25, offset: .42 }, { transform: "translateY(34px) rotateX(-78deg)", zIndex: 20 - k, offset: .43 }, { transform: `translateY(${-k * 9}px)`, zIndex: 20 - k }], { duration: 620, delay: j * 70, easing: "cubic-bezier(.4,.1,.3,1)", fill: "backwards" });
+  // testimonials: a little stack of note cards you flip through
+  { const box = document.querySelector(".rbox"), deck = box.querySelector(".deck"), cards = [...deck.querySelectorAll(".ic")], n = cards.length;
+    const count = box.querySelector(".count"), dots = box.querySelector(".dots");
+    dots.innerHTML = cards.map(() => "<i></i>").join("");
+    const tilt = [-1.6, 1.3, -.7, 2.1, -1.2, .9], calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let f = 0, busy = false;
+    const pose = k => k === 0 ? "none" : k > 3 ? `translate(${3 * 5}px,${3 * 6}px) rotate(0deg)` : `translate(${k * 5}px,${k * 6}px) rotate(${tilt[(f + k) % n]}deg)`;
+    const place = () => {
+      cards.forEach((c, i) => {
+        const k = (i - f + n) % n;
+        c.style.zIndex = 20 - k; c.style.transform = pose(k); c.style.opacity = k > 3 ? 0 : 1;
+        c.classList.toggle("front", !k); c.setAttribute("aria-hidden", k ? "true" : "false");
       });
-      place();
+      [...dots.children].forEach((d, i) => d.classList.toggle("on", i === f));
+      count.textContent = `${f + 1} of ${n}`;
     };
-    const prev = () => { // the card at the back lifts out and drops in at the front
-      const c = cards[(f - 1 + n) % n]; f = (f - 1 + n) % n; count.textContent = `${f + 1} of ${n}`;
-      const from = c.style.transform; place();
-      if (!calm) c.animate([{ transform: from, zIndex: 10 }, { transform: "translateY(-70%) rotate(-2deg)", zIndex: 10, offset: .45 }, { transform: "translateY(-70%) rotate(-2deg)", zIndex: 25, offset: .46 }, { transform: "none", zIndex: 25 }], { duration: 640, easing: "cubic-bezier(.4,.1,.3,1)" });
+    const next = () => {
+      if (busy) return; const c = cards[f]; f = (f + 1) % n;
+      if (calm) return place();
+      busy = true; const end = pose(n - 1 > 3 ? 4 : n - 1);
+      // the top card slides off to the side, then tucks in under the stack
+      c.animate([{ transform: "none", zIndex: 30 }, { transform: "translate(-58%,-14px) rotate(-7deg)", zIndex: 30, offset: .45 }, { transform: "translate(-58%,-14px) rotate(-7deg)", zIndex: 1, offset: .5 }, { transform: end, zIndex: 1 }], { duration: 640, easing: "cubic-bezier(.45,.05,.3,1)" });
+      place(); setTimeout(() => busy = false, 560);
     };
-    cards.forEach((c, i) => {
-      c.querySelector(".tab").addEventListener("click", e => { e.stopPropagation(); go(i); });
-      c.addEventListener("click", () => { if (c.classList.contains("front")) go(f + 1); });
-    });
-    box.querySelector(".next").addEventListener("click", () => go(f + 1));
+    const prev = () => {
+      if (busy) return; f = (f - 1 + n) % n; const c = cards[f];
+      if (calm) return place();
+      busy = true;
+      c.animate([{ transform: pose(4), zIndex: 1, opacity: 0 }, { transform: "translate(58%,-14px) rotate(7deg)", zIndex: 1, opacity: 1, offset: .45 }, { transform: "translate(58%,-14px) rotate(7deg)", zIndex: 30, offset: .5 }, { transform: "none", zIndex: 30 }], { duration: 640, easing: "cubic-bezier(.45,.05,.3,1)" });
+      place(); setTimeout(() => busy = false, 560);
+    };
+    cards.forEach(c => c.addEventListener("click", () => { if (c.classList.contains("front") && !moved) next(); }));
+    box.querySelector(".next").addEventListener("click", next);
     box.querySelector(".prev").addEventListener("click", prev);
-    box.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); go(f + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); prev(); } });
+    deck.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); next(); } if (e.key === "ArrowLeft") { e.preventDefault(); prev(); } });
+    // swipe on phones
+    let x0 = null, moved = false;
+    deck.addEventListener("pointerdown", e => { x0 = e.clientX; moved = false; });
+    deck.addEventListener("pointerup", e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) { moved = true; dx < 0 ? next() : prev(); setTimeout(() => moved = false, 50); } });
     place();
   }
   // sound
